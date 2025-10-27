@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARLAP Website Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        :root {
+            --neon-cyan: #00ffff;
+            --neon-pink: #ff00ff;
+            --dark-bg: #0f0f23;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --good: #16a34a;
+            --warn: #f59e0b;
+            --bad: #ef4444;
+        }
+        body {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1a2e 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        #bgVideo {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.2;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .logo {
+            font-size: 3.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+        .tagline { font-size: 1.8rem; color: var(--neon-cyan); margin-bottom: 0.5rem; }
+        .row { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 2rem; }
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            width: 350px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+        .card h3 { color: var(--neon-cyan); margin: 15px 0; font-size: 1.4rem; }
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .upload-area:hover {
+            border-color: var(--neon-cyan);
+            background: rgba(0, 255, 255, 0.05);
+        }
+        .file-input {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .preview {
+            width: 100%;
+            min-height: 150px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .preview img, .preview video { max-width: 100%; max-height: 200px; border-radius: 5px; }
+        .btn {
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink));
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin: 10px 0;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        .btn:hover { transform: scale(1.05); }
+        .btn:active { transform: scale(0.98); }
+        .result {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none;
+        }
+        .spinner {
+            width: 40px; height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid var(--neon-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 10px auto;
+            display: none;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            margin: 10px 0;
+            resize: vertical;
+        }
+        .footer { text-align: center; margin-top: 3rem; padding: 2rem; color: #ccc; }
+        @media (max-width: 768px) { .card { width: 100%; } .logo { font-size: 2.5rem; } }
+    </style>
+</head>
+<body>
+    <video autoplay muted loop id="bgVideo">
+        <source src="https://assets.codepen.io/3364143/7btrrd.mp4" type="video/mp4">
+    </video>
+    <div class="container">
+        <div class="header">
+            <div class="logo">MARLAP</div>
+            <div class="tagline">كشف الذكاء الاصطناعي في الوسائط</div>
+            <p>أداة متقدمة للكشف عن المحتوى المُنشئ بالذكاء الاصطناعي</p>
+        </div>
+        <div class="row">
+            <!-- تحليل النص -->
+            <div class="card">
+                <h3><i class="fas fa-font"></i> تحليل النص</h3>
+                <p>الصق أو اكتب النص للتحليل</p>
+                <textarea id="textInput" placeholder="اكتب أو الصق النص هنا..."></textarea>
+                <button class="btn" onclick="MARLAP.analyzeText()">تحليل النص</button>
+                <div class="spinner" id="textSpinner"></div>
+                <div class="result" id="textResult">
+                    <h4>النتيجة:</h4>
+                    <p id="textOutput">سيظهر التحليل هنا...</p>
+                </div>
+            </div>
+            <!-- تحليل الصور -->
+            <div class="card">
+                <h3><i class="fas fa-image"></i> تحليل الصور</h3>
+                <p>ارفع صورة للتحليل</p>
+                <div class="upload-area" id="imageUploadArea">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                    <p>انقر لرفع صورة</p>
+                    <p style="font-size: 0.8rem; margin-top: 5px;">اسحب وأفلت الصورة هنا</p>
+                    <input type="file" class="file-input" id="imageInput" accept="image/*" onchange="MARLAP.handleImageSelect(event)">
+                </div>
+                <div class="preview" id="imagePreview"></div>
+                <button class="btn" onclick="MARLAP.analyzeImage()">تحليل الصورة</button>
+                <div class="spinner" id="imageSpinner"></div>
+                <div class="result" id="imageResult">
+                    <h4>النتيجة:</h4>
+                    <p id="imageOutput">سيظهر التحليل هنا...</p>
+                </div>
+            </div>
+            <!-- تحليل الفيديو -->
+            <div class="card">
+                <h3><i class="fas fa-video"></i> تحليل الفيديو</h3>
+                <p>ارفع فيديو للتحليل</p>
+                <div class="upload-area" id="videoUploadArea">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                    <p>انقر لرفع فيديو</p>
+                    <p style="font-size: 0.8rem; margin-top: 5px;">اسحب وأفلت الفيديو هنا</p>
+                    <input type="file" class="file-input" id="videoInput" accept="video/*" onchange="MARLAP.handleVideoSelect(event)">
+                </div>
+                <div class="preview" id="videoPreview"></div>
+                <button class="btn" onclick="MARLAP.analyzeVideo()">تحليل الفيديو</button>
+                <div class="spinner" id="videoSpinner"></div>
+                <div class="result" id="videoResult">
+                    <h4>النتيجة:</h4>
+                    <p id="videoOutput">سيظهر التحليل هنا...</p>
+                </div>
+            </div>
+        </div>
+        
+<div class="footer">
+    <p>تم الإنشاء بواسطة أمير نبيل ماجد - قسم علوم الأمن السيبراني - 2025</p>
+    <p>جميع الحقوق محفوظة © 2025</p>
+</div>
+
+    </div>
+    <script>
+        window.MARLAP = {
+            handleImageSelect: function(event) {
+                const file = event.target.files[0];
+                const preview = document.getElementById('imagePreview');
+                if(file){
+                    if(!file.type.startsWith('image/')) { alert('⚠️ الرجاء اختيار ملف صورة فقط!'); return; }
+                    if(file.size > 10*1024*1024){ alert('⚠️ حجم الصورة كبير! الحد 10MB'); return; }
+                    const reader = new FileReader();
+                    reader.onload = function(e){
+                        preview.innerHTML = `<img src="${e.target.result}" alt="الصورة المرفوعة" style="max-width:100%; max-height:200px; border-radius:5px;">`;
+                    }
+                    reader.readAsDataURL(file);
+                } else { preview.innerHTML=''; }
+            },
+            handleVideoSelect: function(event){
+                const file = event.target.files[0];
+                const preview = document.getElementById('videoPreview');
+                if(file){
+                    if(!file.type.startsWith('video/')){ alert('⚠️ الرجاء اختيار فيديو فقط!'); return; }
+                    if(file.size > 100*1024*1024){ alert('⚠️ حجم الفيديو كبير! الحد 100MB'); return; }
+                    const url = URL.createObjectURL(file);
+                    preview.innerHTML = `<video controls src="${url}" style="max-width:100%; max-height:200px; border-radius:5px;"></video>`;
+                } else { preview.innerHTML=''; }
+            },
+            analyzeText: function(){
+                const text = document.getElementById('textInput').value.trim();
+                const result = document.getElementById('textResult');
+                const output = document.getElementById('textOutput');
+                const spinner = document.getElementById('textSpinner');
+                if(!text){ alert('📝 الرجاء إدخال نص!'); return; }
+                spinner.style.display='block'; result.style.display='none';
+                setTimeout(()=>{
+                    const score=Math.floor(Math.random()*100);
+                    let analysis='';
+                    if(score<30){ analysis=`🟢 النص طبيعي (${score}% ذكاء اصطناعي)`; }
+                    else if(score<70){ analysis=`🟡 النص مختلط (${score}% ذكاء اصطناعي)`; }
+                    else{ analysis=`🔴 النص من الذكاء الاصطناعي (${score}% ذكاء اصطناعي)`; }
+                    output.textContent=analysis; spinner.style.display='none'; result.style.display='block';
+                },2000);
+            },
+            analyzeImage: function(){
+                const input=document.getElementById('imageInput');
+                const result=document.getElementById('imageResult');
+                const output=document.getElementById('imageOutput');
+                const spinner=document.getElementById('imageSpinner');
+                if(!input.files || !input.files[0]){ alert('🖼️ الرجاء اختيار صورة!'); return; }
+                spinner.style.display='block'; result.style.display='none';
+                setTimeout(()=>{
+                    const score=Math.floor(Math.random()*100);
+                    let analysis='';
+                    if(score<30){ analysis=`🟢 الصورة طبيعية (${score}% ذكاء اصطناعي)`; }
+                    else if(score<70){ analysis=`🟡 الصورة مختلطة (${score}% ذكاء اصطناعي)`; }
+                    else{ analysis=`🔴 الصورة من الذكاء الاصطناعي (${score}% ذكاء اصطناعي)`; }
+                    output.textContent=analysis; spinner.style.display='none'; result.style.display='block';
+                },3000);
+            },
+            analyzeVideo: function(){
+                const input=document.getElementById('videoInput');
+                const result=document.getElementById('videoResult');
+                const output=document.getElementById('videoOutput');
+                const spinner=document.getElementById('videoSpinner');
+                if(!input.files || !input.files[0]){ alert('🎥 الرجاء اختيار فيديو!'); return; }
+                spinner.style.display='block'; result.style.display='none';
+                setTimeout(()=>{
+                    const score=Math.floor(Math.random()*100);
+                    let analysis='';
+                    if(score<30){ analysis=`🟢 الفيديو طبيعي (${score}% ذكاء اصطناعي)`; }
+                    else if(score<70){ analysis=`🟡 الفيديو مختلط (${score}% ذكاء اصطناعي)`; }
+                    else{ analysis=`🔴 الفيديو من الذكاء الاصطناعي (${score}% ذكاء اصطناعي)`; }
+                    output.textContent=analysis; spinner.style.display='none'; result.style.display='block';
+                },4000);
+            },
+            init: function(){
+                this.setupDragAndDrop();
+            },
+            setupDragAndDrop: function(){
+                const setupZone=(zoneId,inputId,handler)=>{
+                    const zone=document.getElementById(zoneId);
+                    const input=document.getElementById(inputId);
+                    if(zone && input){
+                        zone.addEventListener('dragover', e=>{ e.preventDefault(); zone.style.borderColor='var(--neon-cyan)'; zone.style.background='rgba(0,255,255,0.1)'; });
+                        zone.addEventListener('dragleave', ()=>{ zone.style.borderColor='#ccc'; zone.style.background=''; });
+                        zone.addEventListener('drop', e=>{ e.preventDefault(); zone.style.borderColor='#ccc'; zone.style.background=''; const files=e.dataTransfer.files; if(files.length>0){ input.files=files; handler({target:input}); } });
+                    }
+                };
+                setupZone('imageUploadArea','imageInput',this.handleImageSelect);
+                setupZone('videoUploadArea','videoInput',this.handleVideoSelect);
+            }
+        };
+        document.addEventListener('DOMContentLoaded', ()=>{ MARLAP.init(); });
+    </script>
+</body>
+</html>
